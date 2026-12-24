@@ -115,7 +115,16 @@ class TestRingbuffer implements TestCase:
 
   test_ringbuffer_std_deviation:
     ringbuffer := RingBuffer 5
-    
+    [10.0, 10.0, 10.0].do: ringbuffer.append it
+    assertEquals 0.0 ringbuffer.std_deviation
+    ringbuffer = RingBuffer 5
+    // The buffer isn't full yet.
+    [2.0, 4.0].do: ringbuffer.append it
+    assertEquals 1.0 ringbuffer.std_deviation
+    ringbuffer = RingBuffer 4
+    // The first value isn't in the buffer anymore.
+    [100.0, 1.0, 1.0, 5.0, 5.0].do: ringbuffer.append it
+    assertEquals 2.0 ringbuffer.std_deviation
 
 main:
   test := TestRingbuffer
