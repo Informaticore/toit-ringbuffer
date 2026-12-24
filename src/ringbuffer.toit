@@ -65,8 +65,9 @@ class RingBuffer:
     if count < 2:
       return 0.0 //if there is only one entry return 0.0
     avg := average
-    variance := reduce : | a b | a += math.pow (b - avg) 2
-    return math.sqrt variance / size_
+    sum := 0.0
+    count.repeat: sum += math.pow (buffer[it] - avg) 2
+    return math.sqrt sum / count
 
   /**
   Return the last value appended to the buffer
